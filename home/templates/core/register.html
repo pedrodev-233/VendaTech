@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+    <link rel="stylesheet" href="{% static 'css/redesign.css' %}">
     <link rel="icon" href="{% static 'img/logo.ico' %}" type="image/x-icon">
     <script src="{% static 'js/auth.js' %}" defer></script>
     <title>VendaTech | Cadastro</title>
@@ -38,6 +39,10 @@
                 <p class="eyebrow"><span class="eyebrow-dot"></span> CADASTRO</p>
                 <h2>Crie sua conta</h2>
                 <p class="subtitle">Acompanhe sua operação com ferramentas simples e poderosas.</p>
+
+                {% if error %}
+                    <p class="auth-error" role="alert">{{ error }}</p>
+                {% endif %}
 
                 <form method="POST">
                     {% csrf_token %}
