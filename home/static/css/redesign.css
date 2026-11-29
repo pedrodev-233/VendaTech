@@ -1,0 +1,973 @@
+:root {
+    --ink: #17241f;
+    --muted: #65736c;
+    --top: #69a9f1;
+    --green: #b4d975;
+    --green-dark: #325f40;
+    --paper: #f5f8f4;
+    --white: #ffffff;
+    --line: #e4eae3;
+    --coral: #f18f72;
+    --blue: #a7c9ff;
+    --shadow: 0 24px 70px rgba(23, 36, 31, 0.09);
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+}
+
+html {
+    scroll-padding-top: 96px;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 8% 0%, rgba(105, 169, 241, 0.12), transparent 30rem),
+        radial-gradient(ellipse at 92% 18%, rgba(180, 217, 117, 0.13), transparent 28rem),
+        var(--paper);
+}
+
+::selection {
+    background: var(--blue);
+    color: var(--ink);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid rgba(105, 169, 241, 0.65);
+    outline-offset: 3px;
+}
+
+.site-header,
+.dashboard-topbar,
+.admin-topbar {
+    position: sticky;
+    top: 12px;
+    z-index: 20;
+    width: min(1280px, calc(100% - 64px));
+    min-height: 72px;
+    height: auto;
+    margin: 12px auto 0;
+    padding: 0 22px;
+    border: 1px solid rgba(228, 234, 227, 0.9);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.84);
+    box-shadow: 0 8px 32px rgba(23, 36, 31, 0.045);
+    backdrop-filter: blur(18px);
+}
+
+.logo,
+.brand {
+    transition: transform 180ms ease;
+}
+
+.logo:hover,
+.brand:hover {
+    transform: translateY(-1px);
+}
+
+.logo-mark,
+.brand-mark,
+.dash-mark,
+.privacy-aside-mark {
+    border-radius: 12px;
+    box-shadow: 0 5px 14px rgba(105, 169, 241, 0.23);
+}
+
+.main-nav,
+.dashboard-nav,
+.admin-nav {
+    gap: clamp(14px, 2.4vw, 32px);
+}
+
+.main-nav a,
+.dashboard-nav a,
+.admin-nav > a {
+    transition: color 180ms ease, background 180ms ease;
+}
+
+.main-nav .nav-login {
+    padding: 10px 15px;
+    border-color: var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+}
+
+.main-nav .nav-login:hover {
+    border-color: var(--top);
+    background: #edf4fb;
+}
+
+.hero {
+    width: min(1280px, calc(100% - 64px));
+    min-height: 680px;
+    gap: clamp(36px, 6vw, 86px);
+    padding: 82px 0 96px;
+}
+
+.hero::before {
+    top: 20px;
+    right: -70px;
+    width: 660px;
+    height: 580px;
+    border-radius: 50%;
+    background-image: radial-gradient(rgba(105, 169, 241, 0.35) 0.8px, transparent 0.8px);
+    opacity: 0.55;
+}
+
+.hero h1 {
+    max-width: 610px;
+    font-size: clamp(46px, 5.7vw, 76px);
+    letter-spacing: -0.065em;
+    line-height: 0.99;
+}
+
+.hero h1 span::after {
+    bottom: 1px;
+    height: 16px;
+    border-radius: 8px;
+    opacity: 0.68;
+}
+
+.eyebrow {
+    letter-spacing: 1.4px;
+}
+
+.hero-description {
+    max-width: 460px;
+    font-size: 16px;
+}
+
+.button,
+.sales-primary-action,
+.add-button,
+.form-card form > button[type="submit"] {
+    border-radius: 13px;
+    transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.button:hover,
+.sales-primary-action:hover,
+.add-button:hover,
+.form-card form > button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(23, 36, 31, 0.14);
+}
+
+.button-primary,
+.button-dark,
+.sales-primary-action,
+.add-button {
+    background: var(--green-dark);
+}
+
+.button-primary:hover,
+.button-dark:hover,
+.sales-primary-action:hover,
+.add-button:hover {
+    background: var(--ink);
+}
+
+.button-secondary {
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.dashboard-wrap {
+    perspective: 1200px;
+}
+
+.dashboard {
+    border: 1px solid rgba(228, 234, 227, 0.92);
+    border-radius: 22px;
+    box-shadow: 0 38px 90px rgba(23, 36, 31, 0.14), 0 6px 20px rgba(23, 36, 31, 0.05);
+    transform: rotateY(-5deg) rotateX(2deg) rotate(0.5deg);
+    transition: transform 350ms ease, box-shadow 350ms ease;
+}
+
+.dashboard-wrap:hover .dashboard {
+    box-shadow: 0 46px 100px rgba(23, 36, 31, 0.17), 0 8px 24px rgba(23, 36, 31, 0.07);
+    transform: rotateY(0) rotateX(0) rotate(0);
+}
+
+.dash-topbar {
+    height: 64px;
+    padding: 0 24px;
+}
+
+.metric-card,
+.chart-card {
+    border-color: var(--line);
+    border-radius: 12px;
+    background: #fbfcfa;
+}
+
+.chart-bars i {
+    border-radius: 6px 6px 0 0;
+}
+
+.floating-tag {
+    border-radius: 14px;
+    box-shadow: 0 14px 36px rgba(23, 36, 31, 0.12);
+}
+
+.trust-strip {
+    padding-right: max(32px, calc((100% - 1280px) / 2));
+    padding-left: max(32px, calc((100% - 1280px) / 2));
+    border-color: var(--line);
+    background: rgba(234, 240, 232, 0.74);
+}
+
+.trust-strip > div {
+    gap: clamp(14px, 3vw, 38px);
+}
+
+.features {
+    width: min(1280px, calc(100% - 64px));
+    padding: 120px 0;
+}
+
+.section-intro h2,
+.about-copy h2 {
+    letter-spacing: -0.045em;
+}
+
+.feature-grid {
+    gap: 18px;
+    margin-top: 50px;
+}
+
+.feature-item {
+    min-height: 300px;
+    padding: 27px;
+    border-color: rgba(228, 234, 227, 0.9);
+    border-radius: 19px;
+    box-shadow: 0 8px 28px rgba(23, 36, 31, 0.035);
+    transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.feature-item:hover {
+    box-shadow: 0 20px 46px rgba(23, 36, 31, 0.1);
+    transform: translateY(-7px);
+}
+
+.feature-green,
+.feature-lilac {
+    background: linear-gradient(145deg, #f1f6e9, #eaf2e4);
+}
+
+.feature-peach {
+    background: linear-gradient(145deg, #fbf3ef, #f7eae3);
+}
+
+.feature-blue {
+    background: linear-gradient(145deg, #f0f5fc, #e9eff8);
+}
+
+.feature-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+}
+
+.feature-number {
+    margin-top: 28px;
+}
+
+.about {
+    gap: 9%;
+    padding: 96px max(32px, calc((100% - 1160px) / 2));
+    background: linear-gradient(120deg, rgba(234, 240, 232, 0.95), rgba(241, 246, 238, 0.82));
+}
+
+.about-art {
+    min-height: 360px;
+    border-radius: 24px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25), 0 18px 45px rgba(23, 36, 31, 0.08);
+}
+
+.about-spark {
+    width: 108px;
+    height: 108px;
+    border-radius: 32px;
+    box-shadow: 0 18px 40px rgba(50, 95, 64, 0.2);
+}
+
+.contact {
+    min-height: 340px;
+    padding: 78px max(32px, calc((100% - 1160px) / 2));
+    background:
+        radial-gradient(circle at 88% 30%, rgba(105, 169, 241, 0.22), transparent 17rem),
+        var(--green);
+}
+
+.contact .button-dark {
+    min-height: 56px;
+    border-radius: 15px;
+}
+
+.site-footer {
+    width: min(1280px, calc(100% - 64px));
+    min-height: 100px;
+}
+
+.privacy-consent-card {
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+}
+
+.privacy-consent-actions .button {
+    min-width: 130px;
+}
+
+.dashboard-topbar,
+.admin-topbar {
+    margin-bottom: 0;
+}
+
+.dashboard-main,
+.admin-main {
+    width: min(1280px, calc(100% - 64px));
+    padding-top: 58px;
+}
+
+.dashboard-heading,
+.admin-heading {
+    margin-bottom: 38px;
+}
+
+.dashboard-heading h1,
+.admin-heading h1 {
+    margin-top: 17px;
+    font-size: clamp(36px, 4vw, 52px);
+    letter-spacing: -0.055em;
+}
+
+.dashboard-intro,
+.admin-description {
+    max-width: 56ch;
+    margin-top: 12px;
+    line-height: 1.7;
+}
+
+.dashboard-nav {
+    gap: 22px;
+}
+
+.dashboard-nav a,
+.admin-nav,
+.dashboard-account {
+    font-size: 12px;
+}
+
+.dashboard-nav-active::after {
+    bottom: -27px;
+    height: 3px;
+    border-radius: 4px;
+}
+
+.dashboard-account {
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+}
+
+.sales-overview,
+.settings-card,
+.sales-history,
+.sale-entry,
+.accounts-table-scroll,
+.report-table,
+.report-goal {
+    border-color: rgba(228, 234, 227, 0.95);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 10px 32px rgba(23, 36, 31, 0.045);
+}
+
+.sales-overview {
+    padding: 26px;
+    background: rgba(249, 251, 248, 0.84);
+}
+
+.sales-section-heading h2,
+.sales-panel-heading h3,
+.sales-panel-heading h2,
+.section-heading h2,
+.accounts-section-heading h2 {
+    letter-spacing: -0.035em;
+}
+
+.sales-metrics {
+    gap: 16px;
+}
+
+.sales-metric-card {
+    padding: 20px;
+    border-color: var(--line);
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(23, 36, 31, 0.035);
+    transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.sales-metric-card:hover {
+    box-shadow: 0 14px 30px rgba(23, 36, 31, 0.09);
+    transform: translateY(-3px);
+}
+
+.sales-metric-featured {
+    border-color: rgba(180, 217, 117, 0.55);
+    background: linear-gradient(145deg, #f2f7e9, #eaf2df);
+}
+
+.sales-metric-icon,
+.shortcut-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 13px;
+}
+
+.sale-entry {
+    padding: 22px;
+}
+
+.entry-form {
+    gap: 14px;
+    padding: 18px;
+    border-color: var(--line);
+    border-radius: 16px;
+    background: #f8faf7;
+}
+
+.entry-field label,
+.settings-card .entry-field label {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.entry-field input,
+.entry-field select,
+.settings-card .entry-field input,
+.report-goal-form input {
+    min-height: 46px;
+    border-color: #dce4db;
+    border-radius: 11px;
+    background: var(--white);
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.entry-field input:focus,
+.entry-field select:focus,
+.settings-card .entry-field input:focus,
+.report-goal-form input:focus {
+    border-color: var(--top);
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(105, 169, 241, 0.13);
+}
+
+.add-button {
+    min-height: 46px;
+    padding: 0 20px;
+}
+
+.sales-content-grid {
+    gap: 18px;
+}
+
+.sales-history,
+.report-table {
+    padding: 22px;
+}
+
+.sales-shortcuts {
+    padding: 23px;
+    border: 1px solid rgba(180, 217, 117, 0.45);
+    border-radius: 20px;
+    background: linear-gradient(145deg, #edf5e6, #e6f0dc);
+}
+
+.table-scroll,
+.accounts-table-scroll {
+    border-color: var(--line);
+    border-radius: 13px;
+}
+
+.table-scroll th,
+.accounts-table-scroll th {
+    background: #f3f6f1;
+}
+
+.table-scroll th,
+.table-scroll td,
+.accounts-table-scroll th,
+.accounts-table-scroll td {
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+.table-scroll tbody tr,
+.accounts-table-scroll tbody tr {
+    transition: background 160ms ease;
+}
+
+.table-scroll tbody tr:hover,
+.accounts-table-scroll tbody tr:hover {
+    background: #f8faf7;
+}
+
+.management-section {
+    margin-top: 20px;
+    padding: 25px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.74);
+    box-shadow: 0 8px 28px rgba(23, 36, 31, 0.035);
+}
+
+.management-section + .management-section {
+    margin-top: 18px;
+}
+
+.section-heading {
+    margin-bottom: 18px;
+}
+
+.settings-layout {
+    gap: 20px;
+}
+
+.settings-card {
+    padding: 28px;
+}
+
+.settings-card h2 {
+    font-size: 25px;
+}
+
+.settings-card .settings-form {
+    gap: 22px;
+}
+
+.settings-delete-form .delete-account-button {
+    min-height: 42px;
+    height: auto !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 16px;
+    border-radius: 11px;
+}
+
+.danger-card {
+    border-color: rgba(241, 143, 114, 0.3);
+    background: #fffaf8;
+}
+
+.admin-topbar {
+    width: min(1280px, calc(100% - 64px));
+}
+
+.admin-main {
+    padding-top: 58px;
+}
+
+.accounts-section {
+    padding: 0 24px 24px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.74);
+    box-shadow: 0 8px 28px rgba(23, 36, 31, 0.035);
+}
+
+.accounts-section-heading {
+    padding-top: 25px;
+}
+
+.account-actions {
+    gap: 7px;
+}
+
+.action-button,
+.delete-button {
+    min-height: 34px;
+    padding: 0 12px;
+    border-radius: 9px;
+}
+
+.report-metrics {
+    gap: 16px;
+}
+
+.report-goal {
+    padding: 24px;
+}
+
+.report-goal-progress-track {
+    height: 12px;
+}
+
+.report-goal-form .sales-primary-action {
+    min-height: 46px;
+    padding: 0 18px;
+}
+
+.report-tables {
+    gap: 18px;
+}
+
+.report-table .sales-panel-heading {
+    align-items: flex-start;
+}
+
+.auth-page {
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    padding: 28px;
+    background:
+        radial-gradient(ellipse at 8% 8%, rgba(105, 169, 241, 0.16), transparent 30rem),
+        radial-gradient(ellipse at 90% 92%, rgba(180, 217, 117, 0.2), transparent 28rem),
+        var(--paper);
+}
+
+.auth-shell {
+    width: min(1240px, 100%);
+    min-height: min(780px, calc(100vh - 56px));
+    grid-template-columns: 1fr 0.9fr;
+    border: 1px solid rgba(228, 234, 227, 0.95);
+    border-radius: 30px;
+    background: var(--white);
+    box-shadow: 0 32px 90px rgba(23, 36, 31, 0.12);
+}
+
+.auth-panel--brand {
+    padding: clamp(32px, 5vw, 66px);
+    background:
+        radial-gradient(circle at 92% 8%, rgba(105, 169, 241, 0.23), transparent 17rem),
+        radial-gradient(circle at 4% 100%, rgba(180, 217, 117, 0.18), transparent 21rem),
+        var(--green-dark);
+}
+
+.auth-panel--brand .brand,
+.auth-panel--brand h1 {
+    color: var(--white);
+}
+
+.auth-panel--brand .brand-tag,
+.auth-panel--brand .eyebrow,
+.auth-panel--brand .feature-list li {
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.auth-panel--brand .eyebrow-dot {
+    background: var(--green);
+    box-shadow: 0 0 0 4px rgba(180, 217, 117, 0.2);
+}
+
+.auth-panel--brand h1 {
+    max-width: 530px;
+    font-size: clamp(36px, 4.3vw, 58px);
+    letter-spacing: -0.055em;
+}
+
+.auth-panel--brand .feature-list span {
+    background: rgba(180, 217, 117, 0.18);
+    color: var(--green);
+}
+
+.auth-panel--form {
+    padding: clamp(26px, 4vw, 58px);
+    background: #fbfcfa;
+}
+
+.form-card {
+    padding: clamp(24px, 3vw, 40px);
+    border-color: var(--line);
+    border-radius: 24px;
+    box-shadow: 0 14px 42px rgba(23, 36, 31, 0.055);
+}
+
+.form-card h2 {
+    letter-spacing: -0.045em;
+}
+
+.field-group span {
+    margin-bottom: 8px;
+}
+
+.auth-page input {
+    min-height: 52px;
+    border-radius: 12px;
+}
+
+.form-card form > button[type="submit"] {
+    background: var(--green-dark);
+}
+
+.form-card form > button[type="submit"]:hover {
+    background: var(--ink);
+}
+
+.helper-text a {
+    color: var(--green-dark);
+}
+
+.auth-error {
+    margin-top: 18px;
+    padding: 12px 14px;
+    border: 1px solid rgba(241, 143, 114, 0.35);
+    border-radius: 12px;
+    background: #fff5f1;
+    color: #8f3828;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.privacy-page {
+    width: min(1160px, calc(100% - 64px));
+    padding-top: 76px;
+}
+
+.privacy-heading h1 {
+    letter-spacing: -0.055em;
+}
+
+.privacy-aside {
+    border-radius: 20px;
+    box-shadow: 0 8px 28px rgba(23, 36, 31, 0.045);
+}
+
+.privacy-content section {
+    padding-bottom: 36px;
+    margin-bottom: 36px;
+}
+
+.privacy-content h2 {
+    letter-spacing: -0.035em;
+}
+
+.privacy-footer {
+    padding-bottom: 20px;
+}
+
+.page-shell {
+    width: min(1280px, calc(100% - 64px));
+}
+
+.page-shell > .site-header {
+    width: 100%;
+}
+
+.not-found {
+    gap: clamp(28px, 6vw, 80px);
+}
+
+.illustration-card {
+    border-radius: 22px;
+    box-shadow: 0 32px 90px rgba(23, 36, 31, 0.13);
+}
+
+.orbit {
+    border-color: rgba(50, 95, 64, 0.2);
+}
+
+.floating-note {
+    border-radius: 14px;
+}
+
+@keyframes soft-rise {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-copy,
+.dashboard-wrap,
+.message,
+.illustration {
+    animation-name: soft-rise;
+}
+
+@media (max-width: 900px) {
+    .auth-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-panel--brand {
+        min-height: 390px;
+    }
+
+    .auth-panel--form {
+        padding: 34px;
+    }
+
+    .dashboard-topbar,
+    .admin-topbar {
+        top: 8px;
+    }
+}
+
+@media (max-width: 760px) {
+    .site-header,
+    .dashboard-topbar,
+    .admin-topbar {
+        width: calc(100% - 32px);
+        min-height: 64px;
+        padding: 0 14px;
+        border-radius: 16px;
+    }
+
+    .dashboard-main,
+    .admin-main,
+    .privacy-page {
+        width: calc(100% - 40px);
+        padding-top: 38px;
+    }
+
+    .dashboard-heading,
+    .admin-heading {
+        margin-bottom: 28px;
+    }
+
+    .sales-overview,
+    .management-section,
+    .sales-history,
+    .sale-entry,
+    .settings-card,
+    .report-goal {
+        padding: 18px;
+        border-radius: 17px;
+    }
+
+    .accounts-section {
+        padding-right: 14px;
+        padding-left: 14px;
+        border-radius: 17px;
+    }
+
+    .table-scroll,
+    .accounts-table-scroll {
+        border-radius: 11px;
+    }
+
+    .feature-grid {
+        gap: 13px;
+    }
+
+    .about {
+        padding: 62px 24px;
+    }
+
+    .contact {
+        padding: 58px 24px;
+    }
+
+    .privacy-page {
+        width: calc(100% - 40px);
+    }
+}
+
+@media (max-width: 560px) {
+    .auth-page {
+        padding: 14px;
+    }
+
+    .auth-shell {
+        min-height: auto;
+        border-radius: 22px;
+    }
+
+    .auth-panel--brand {
+        min-height: 320px;
+        padding: 25px 22px;
+    }
+
+    .auth-panel--brand h1 {
+        font-size: 34px;
+    }
+
+    .auth-panel--form {
+        padding: 18px;
+    }
+
+    .form-card {
+        padding: 22px 18px;
+        border-radius: 18px;
+    }
+
+    .dashboard-nav {
+        display: none;
+    }
+
+    .dashboard-topbar,
+    .admin-topbar {
+        position: relative;
+        top: auto;
+    }
+
+    .dashboard-account {
+        max-width: 58%;
+    }
+
+    .dashboard-main,
+    .admin-main {
+        width: calc(100% - 32px);
+        padding-top: 30px;
+    }
+
+    .dashboard-heading h1,
+    .admin-heading h1 {
+        font-size: 34px;
+    }
+
+    .sales-overview,
+    .management-section,
+    .sales-history,
+    .sale-entry,
+    .settings-card,
+    .report-goal {
+        padding: 15px;
+    }
+
+    .management-section {
+        margin-top: 14px;
+    }
+
+    .sales-metric-card {
+        padding: 15px;
+    }
+
+    .accounts-section {
+        padding: 0 10px 12px;
+    }
+
+    .privacy-page {
+        width: calc(100% - 32px);
+        padding-top: 42px;
+    }
+
+    .page-shell {
+        width: calc(100% - 32px);
+    }
+
+    .page-shell > .site-header {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -1,4 +1,9 @@
+import hashlib
+
+from django.core.cache import cache
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
 from django.shortcuts import get_object_or_404, render, redirect
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
@@ -8,6 +13,24 @@ from rest_framework.response import Response
 from .serializers import ProductSerializer, MonthlyResultSerializer, EmployeeSerializer, SalesRecordSerializer
 
 from .models import Employee, MonthlyResult, Product, SalesRecord
+
+LOGIN_FAILURE_LIMIT = 5
+LOGIN_FAILURE_WINDOW = 15 * 60
+
+
+def _login_failure_cache_key(username, ip_address):
+    identity = f'{username.casefold()}:{ip_address}'
+    digest = hashlib.sha256(identity.encode('utf-8')).hexdigest()
+    return f'login-failures:{digest}'
+
+
+def _record_login_failure(key):
+    if not cache.add(key, 1, timeout=LOGIN_FAILURE_WINDOW):
+        try:
+            cache.incr(key)
+        except ValueError:
+            cache.set(key, 1, timeout=LOGIN_FAILURE_WINDOW)
+
 
 # Create your views here.
 def index(request):
@@ -22,21 +45,27 @@ def politicas(request):
     return render(request, 'core/politica.html')
 
 def auth(request):
-    name = ''
-    password = ''   
-
     if request.method == 'POST':
-        name = request.POST.get('user')
-        password = request.POST.get('password')
+        name = (request.POST.get('user') or '').strip()
+        password = request.POST.get('password') or ''
+        ip_address = request.META.get('REMOTE_ADDR', '')
+        failure_key = _login_failure_cache_key(name, ip_address)
+
+        if cache.get(failure_key, 0) >= LOGIN_FAILURE_LIMIT:
+            return render(request, 'core/auth.html', {
+                'error': 'Muitas tentativas de acesso. Aguarde 15 minutos e tente novamente.'
+            })
 
         user = authenticate(request, username=name, password=password)
 
         if user is not None:
+            cache.delete(failure_key)
             login(request, user)
             if user.is_superuser:
                 return redirect('manage_accounts')
             return redirect('dashboard')
         else:
+            _record_login_failure(failure_key)
             return render(request, 'core/auth.html', {'error': 'Credenciais inválidas. Tente novamente.'})
     
     return render(request, 'core/auth.html')
@@ -51,6 +80,13 @@ def register(request):
         if User.objects.filter(username=email).exists():
             return render(request, 'core/register.html', {
                 'error': 'Este email já está cadastrado.'
+            })
+
+        try:
+            validate_password(password or '', User(username=username, email=email))
+        except ValidationError as error:
+            return render(request, 'core/register.html', {
+                'error': ' '.join(error.messages)
             })
 
         # Cria o usuário 
@@ -186,6 +222,15 @@ def account_settings(request):
                     return render(request, 'core/account_settings.html', {
                         'user': user,
                         'error': 'As senhas não coincidem.'
+                    })
+
+            if password:
+                try:
+                    validate_password(password, User(username=username, email=email))
+                except ValidationError as error:
+                    return render(request, 'core/account_settings.html', {
+                        'user': user,
+                        'error': ' '.join(error.messages)
                     })
 
             user.username = username
